@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Panel</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  font-family: 'Segoe UI', sans-serif;
+
+  background-image: url("image6.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.65);
+  top: 0;
+  left: 0;
+  z-index: 0;
+}
+
+.box {
+  position: relative;
+  z-index: 1;
+  width: 350px;
+  padding: 30px;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  text-align: center;
+  color: white;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.7);
+}
+
+h2 { margin-bottom: 20px; }
+
+input {
+  width: 100%;
+  padding: 12px;
+  margin: 15px 0;
+  border-radius: 8px;
+  border: none;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 25px;
+  border: none;
+  background: linear-gradient(135deg, #4caf50, #1b5e20);
+  color: white;
+  cursor: pointer;
+}
+
+.logout { background: red; }
+
+#adminPanel { display: none; }
+</style>
+
+</head>
+
+<body>
+
+<div class="box" id="loginBox">
+  <h2>🔐 Admin Login</h2>
+  <input type="text" id="username" placeholder="Admin Username">
+  <input type="password" id="password" placeholder="Password">
+  <button onclick="login()">Login</button>
+  <p id="msg"></p>
+</div>
+
+<div class="box" id="adminPanel">
+  <h2>🐔 Admin Panel</h2>
+  <h3>Update Today Price</h3>
+  <input type="text" id="price" placeholder="Enter price per kg">
+  <button onclick="savePrice()">Save</button>
+  <button class="logout" onclick="logout()">Logout</button>
+  <p id="msg2"></p>
+</div>
+
+<!-- 🔥 FIREBASE CDN -->
+<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore-compat.js"></script>
+
+<script>
+// 🔥 YOUR FIREBASE CONFIG
+const firebaseConfig = {
+  apiKey: "AIzaSyDOHNZGGZHEXlpa8BdmacwzkcIBJSUsdps",
+  authDomain: "chicken-farm-b0993.firebaseapp.com",
+  projectId: "chicken-farm-b0993",
+  storageBucket: "chicken-farm-b0993.appspot.com",
+  messagingSenderId: "1080317775705",
+  appId: "1:1080317775705:web:7e15da9640196b98fb0648"
+};
+
+// 🔥 INIT
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+
+// LOGIN
+function login() {
+  let user = document.getElementById("username").value;
+  let pass = document.getElementById("password").value;
+
+  if(user === "admin" && pass === "1234"){
+    document.getElementById("loginBox").style.display = "none";
+    document.getElementById("adminPanel").style.display = "block";
+  } else {
+    document.getElementById("msg").innerHTML = "❌ Invalid Login!";
+  }
+}
+
+// SAVE PRICE TO FIREBASE
+function savePrice() {
+  let price = document.getElementById("price").value;
+
+  if(price === ""){
+    document.getElementById("msg2").innerHTML = "⚠ Enter price!";
+    return;
+  }
+
+  db.collection("price").doc("today").set({
+    value: price
+  })
+  .then(() => {
+    document.getElementById("msg2").innerHTML = "✅ Saved in Firebase!";
+  })
+  .catch((error) => {
+    document.getElementById("msg2").innerHTML = "❌ Error!";
+    console.log(error);
+  });
+}
+
+// LOGOUT
+function logout(){
+  document.getElementById("adminPanel").style.display = "none";
+  document.getElementById("loginBox").style.display = "block";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  height: 100vh;
+
+  /* BACKGROUND IMAGE + DARK OVERLAY */
+  background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+  url('loginBG.jpg');
+
+  background-size: cover;
+  background-position: center;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* LOGIN CARD */
+.login-box {
+  width: 350px;
+  padding: 35px;
+
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(15px);
+
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.7);
+
+  text-align: center;
+  color: white;
+
+  animation: fadeIn 1s ease;
+}
+
+/* TITLE */
+.login-box h2 {
+  margin-bottom: 20px;
+  font-size: 26px;
+}
+
+/* INPUT GROUP */
+.input-box {
+  position: relative;
+  margin: 20px 0;
+}
+
+.input-box input {
+  width: 100%;
+  padding: 12px 10px;
+  border: none;
+  border-radius: 8px;
+  outline: none;
+  font-size: 15px;
+}
+
+/* BUTTON */
+.login-box button {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, #4caf50, #1b5e20);
+  border: none;
+  border-radius: 25px;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 15px;
+  transition: 0.3s;
+}
+
+.login-box button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 5px 20px rgba(0,0,0,0.6);
+}
+
+/* ERROR */
+#msg {
+  margin-top: 10px;
+  color: #ff5252;
+  font-weight: bold;
+}
+
+/* LOGO */
+.logo {
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+/* ANIMATION */
+@keyframes fadeIn {
+  from {opacity:0; transform:translateY(30px);}
+  to {opacity:1; transform:translateY(0);}
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="login-box">
+
+<div class="logo">🐔</div>
+
+<h2>Sivanya Chicken Farm </h2>
+<h3>User Login</h3> 
+
+<div class="input-box">
+  <input type="text" id="username" placeholder="Enter Username">
+</div>
+
+<div class="input-box">
+  <input type="password" id="password" placeholder="Enter Password">
+</div>
+
+<button onclick="login()">Login</button>
+
+<p id="msg"></p>
+
+</div>
+
+<script>
+function login() {
+  let user = document.getElementById("username").value;
+  let pass = document.getElementById("password").value;
+
+  if(user === "user" && pass === "1234"){
+    window.location.href = "index.html";
+  }
+  else{
+    document.getElementById("msg").innerHTML = "❌ Invalid login!";
+  }
+}
+</script>
+
+</body>
+</html>
